@@ -1,34 +1,27 @@
-import ast
+import requests
 
-from kafka import KafkaConsumer
-import json
-from put_data_hdfs import  store_data_in_hdfs
+def consum_hdfs(hdfs_path, namenode='localhost', port=50070):
+    """
+    Read file from HDFS using WebHDFS REST API
+    """
+    try:
+        url = f"http://{namenode}:{port}/webhdfs/v1{hdfs_path}?op=OPEN"
+        
+        response = requests.get(url, allow_redirects=True)
+        
+        if response.status_code == 200:
+            print(f"✓ Successfully read {hdfs_path} from HDFS")
+            return response.content
+        else:
+            print(f"✗ Error reading file: {response.status_code}")
+            return None
+            
+    except Exception as e:
+        print(f"✗ Error: {e}")
+        return None
 
-def consum_hdfs():
-    # Kafka broker configuration
-    bootstrap_servers = 'localhost:9092'
-    topic = 'smartphoneTopic'
-
-    # Create a Kafka consumer
-    consumer = KafkaConsumer(topic,
-                             group_id='my_consumer_group',
-                             auto_offset_reset='latest',
-                             bootstrap_servers=bootstrap_servers,
-                             value_deserializer=lambda x: x.decode('utf-8'))
-
-
-
-    for message in consumer:
-        try:
-            data = message.value
-            data = ast.literal_eval(data)
-            store_data_in_hdfs(data)
-
-
-
-            print("-------------------")
-        except json.JSONDecodeError as e:
-            print(f"Error decoding JSON: {e}")
-            continue
-
-
+# Test function
+if __name__ == "__main__":
+    data = consum_hdfs("/user/manas/test.txt")
+    if data:
+        print(data.decode('utf-8'))

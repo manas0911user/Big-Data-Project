@@ -377,48 +377,4 @@ start-all
 after all this run `syc_with_Airflow.py` script.
 
 
-## 7. Dashboards
 
-This project utilizes two dashboards to visualize smartphone price predictions and historical data:
-
-#### **1. Real-Time Dashboard (Spring Boot Application):**
-
-- This dashboard is built using a Spring Boot web application.
-- It displays the **predicted price of smartphones in real-time**.
-- Users can access this dashboard through a web interface. 
-
-
-Here is the UI of th Spring Boot web application:
-
-
-![spring_boot_web_ap](images/spring_boot_web_app.png)
-
-
-#### **2. Batch Dashboard (Power BI):**
-
-- This dashboard leverages Power BI for interactive data exploration.
-- It provides insights into **historical smartphone price trends**.
-- This dashboard is designed for batch users interested in historical analysis.
-
-
-Here is the  Dashboard created in Power BI:
-
-![Phone Dashboard](images/dashboard_phone.png)
-
-
-## 8. Acknowledgments
-
-- Special thanks to the open-source communities behind `Python`, `Kafka`, `HDFS` , `Spark`,`Hbase`,`Spring Boot`and `Airflow`
-
-## 9. Conclusion
-
-- This big data architecture effectively predicts smartphone prices in real-time and provides historical analysis capabilities. The Lambda architecture facilitates efficient stream processing for real-time predictions using XGBoost and HBase, while Apache Airflow orchestrates batch processing with Spark to populate the PostgreSQL data warehouse for historical insights. This solution empowers real-time and batch users with valuable price information, enabling data-driven decision-making.
-
-you can watch the demo video <a href="https://youtu.be/iClZyC_TZyA" target="_blank">here</a> 
-
-## 10. Contacts
-
-For any inquiries or further information, please contact:
-- **Name:** Aymane Maghouti
-- **Email:** aymanemaghouti16@gmail.com
-- **LinkedIn:** <a href="https://www.linkedin.com/in/aymane-maghouti/" target="_blank">Aymane Maghouti</a><br>

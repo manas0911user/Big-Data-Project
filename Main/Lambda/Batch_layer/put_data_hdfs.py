@@ -1,35 +1,31 @@
-import pandas as pd
-from hdfs import InsecureClient
+import requests
+import os
 
+def store_data_in_hdfs(local_path, hdfs_path, namenode='localhost', port=50070):
+    """
+    Upload file to HDFS using WebHDFS REST API
+    """
+    try:
+        # Read local file
+        with open(local_path, 'rb') as f:
+            data = f.read()
+        
+        # WebHDFS PUT request
+        url = f"http://{namenode}:{port}/webhdfs/v1{hdfs_path}?op=CREATE&overwrite=true"
+        
+        response = requests.put(url, data=data)
+        
+        if response.status_code in [200, 201]:
+            print(f"✓ Successfully uploaded {local_path} to {hdfs_path}")
+            return True
+        else:
+            print(f"✗ Error uploading file: {response.status_code}")
+            return False
+            
+    except Exception as e:
+        print(f"✗ Error: {e}")
+        return False
 
-
-
-
-
-
-def store_data_in_hdfs(transaction_data):
-    columns = ['id','brand','model_name','screen_size','ram','rom','cams','sim_type','battary',
-               'sale_percentage','product_rating','seller_name','seller_score','seller_followers','Reviews']
-    transaction_df = pd.DataFrame([transaction_data], columns=columns)
-
-    hdfs_host = 'localhost'
-    hdfs_port = 50070
-
-    client = InsecureClient(f'http://{hdfs_host}:{hdfs_port}')
-
-
-    if not client.content('/batch-layer/raw_data.csv'):
-        transaction_df.to_csv('/batch-layer/raw_data.csv', index=False, header=True)
-    else:
-        with client.read('/batch-layer/raw_data.csv') as reader:
-            existing_df = pd.read_csv(reader)
-        combined_df = pd.concat([existing_df, transaction_df], ignore_index=True)
-        with client.write('/batch-layer/raw_data.csv', overwrite=True) as writer:
-            combined_df.to_csv(writer, index=False, header=True)
-
-
-
-
-
-
-
+# Test function
+if __name__ == "__main__":
+    store_data_in_hdfs("/tmp/test.txt", "/user/manas/test.txt")    

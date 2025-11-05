@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+*.env
+
+# Large archives
+*.tar.gz
+*.tgz
+*.zip
+*.log
+
+# System files
+.DS_Store

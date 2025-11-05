@@ -1,5 +1,7 @@
 import time
-from producer import send_message
+import sys
+sys.path.insert(0, '..')
+from producer import send_message	
 
 from HDFS_consumer import consum_hdfs
 import threading
@@ -24,12 +26,15 @@ def producer_thread():
 def consumer_thread():
     while True:
         try:
-            consum_hdfs()
+            # Specify the HDFS path to read from
+            hdfs_path = '/user/manas/batch_data/data.csv'
+            data = consum_hdfs(hdfs_path)
+            if data:
+                print(f"Read {len(data)} bytes from HDFS")
             # Sleep for a short interval before consuming the next message
             time.sleep(3)
         except Exception as e:
             print(f"Error in consumer_thread: {str(e)}")
-
 # Create separate threads for producer and consumer
 producer_thread = threading.Thread(target=producer_thread)
 consumer_thread = threading.Thread(target=consumer_thread)
